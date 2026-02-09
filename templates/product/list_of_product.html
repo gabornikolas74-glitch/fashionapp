@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %} List of products {% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+  <div class='row'>
+    {% for product in all_products %}
+    <div class="col-md-3">
+
+      <div class="card" style="width: 25rem;">
+        <img src="{{ product.photo_product }}" class="card-img-top" alt="..." height=400>
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name_product }} </h5>
+          <p class="card-text">   Price : {{ product.cost}} EURO       </p>
+          <a href="{% url 'create-product' %}" class="btn btn-outline-primary">Add new </a>
+         <a href="{% url 'update-product' product.id %}" class="btn btn-outline-success">Edit</a>
+          <a href="{% url 'delete-product' product.id %}" class="btn btn-outline-danger">Delete</a>
+          <a href="{% url 'home_page' %}" class="btn btn-outline-info">Back</a>
+        </div>
+      </div>
+      </div>
+
+    {% endfor %}
+  </div>
+
+</div>
+
+
+
+
+
+{% endblock %}ange
